@@ -1,5 +1,4 @@
-import { globalIgnores } from 'eslint/config'
-import importPlugin from 'eslint-plugin-import-x'
+import importPlugin, { createNodeResolver } from 'eslint-plugin-import-x'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import unusedImports from 'eslint-plugin-unused-imports'
 import neostandard, { resolveIgnoresFromGitignore } from 'neostandard'
@@ -7,7 +6,7 @@ import neostandard, { resolveIgnoresFromGitignore } from 'neostandard'
 const files = ['**/*.{ts,tsx}']
 
 export default [
-  globalIgnores(resolveIgnoresFromGitignore()),
+  { ignores: resolveIgnoresFromGitignore() },
   ...neostandard({ ts: true, noStyle: true }),
   {
     files,
@@ -22,6 +21,14 @@ export default [
       'unused-imports': unusedImports,
       import: importPlugin,
     },
+    settings: {
+      'import-x/extensions': ['.js', '.mjs', '.cjs', '.ts', '.tsx'],
+      'import-x/resolver-next': [
+        createNodeResolver({
+          extensionAlias: { '.js': ['.ts', '.tsx', '.js'] },
+        }),
+      ],
+    },
     rules: {
       '@typescript-eslint/no-unused-vars': 'off',
       '@typescript-eslint/no-import-type-side-effects': 'error',
@@ -33,7 +40,7 @@ export default [
       ],
       'import/extensions': ['error', 'ignorePackages'],
       'import/no-duplicates': ['error', { 'prefer-inline': true }],
-      'import/no-relative-parent-imports': 'error',
+      'import/no-cycle': ['error', { ignoreExternal: true }],
       'unused-imports/no-unused-imports': 'error',
       'unused-imports/no-unused-vars': [
         'error',
