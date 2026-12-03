@@ -29,9 +29,10 @@ export { default } from '@seamapi/smith/eslint-config'
 
 See `peerDependencies.eslint` in [`package.json`](package.json) for the ESLint version range.
 For TypeScript ESM, the default resolver maps `.js` specifiers to `.ts` and `.tsx`
-sources. If you configure your own resolver, it takes precedence.
-The config flags import cycles without following external dependencies.
-Relative parent imports are allowed as long as they don't create a cycle.
+sources. If you configure your own Import X resolver, it replaces the default,
+so it must handle those aliases if you use them.
+The config flags direct self-imports and checks for import cycles without
+following external dependencies. It does not ban relative parent imports.
 
 ## Development and Testing
 
