@@ -20,7 +20,17 @@ export default [
     files,
     plugins: {
       'unused-imports': unusedImports,
-      import: importPlugin,
+      'import-x': importPlugin,
+    },
+    settings: {
+      'import-x/parsers': {
+        '@typescript-eslint/parser': ['.ts', '.tsx'],
+      },
+      'import-x/resolver': {
+        typescript: {
+          project: './tsconfig.json',
+        },
+      },
     },
     rules: {
       '@typescript-eslint/no-unused-vars': 'off',
@@ -31,9 +41,13 @@ export default [
           fixStyle: 'inline-type-imports',
         },
       ],
-      'import/extensions': ['error', 'ignorePackages'],
-      'import/no-duplicates': ['error', { 'prefer-inline': true }],
-      'import/no-relative-parent-imports': 'error',
+      'import-x/no-duplicates': ['error', { 'prefer-inline': true }],
+      'import-x/no-cycle': [
+        'error',
+        {
+          ignoreExternal: true,
+        },
+      ],
       'unused-imports/no-unused-imports': 'error',
       'unused-imports/no-unused-vars': [
         'error',
@@ -60,7 +74,7 @@ export default [
             ['^\\u0000'],
             ['^node:'],
             ['^@?\\w'],
-            ['^lib/'],
+            ['^lib/', '^test/'],
             ['^'],
             ['^\\.'],
           ],
