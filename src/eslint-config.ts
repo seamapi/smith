@@ -1,4 +1,4 @@
-import importPlugin, { createNodeResolver } from 'eslint-plugin-import-x'
+import importPlugin from 'eslint-plugin-import-x'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import unusedImports from 'eslint-plugin-unused-imports'
 import neostandard, { resolveIgnoresFromGitignore } from 'neostandard'
@@ -23,11 +23,9 @@ export default [
     },
     settings: {
       'import-x/extensions': ['.js', '.mjs', '.cjs', '.ts', '.tsx'],
-      'import-x/resolver-next': [
-        createNodeResolver({
-          extensionAlias: { '.js': ['.ts', '.tsx', '.js'] },
-        }),
-      ],
+      'import-x/resolve': {
+        extensionAlias: { '.js': ['.ts', '.tsx', '.js'] },
+      },
     },
     rules: {
       '@typescript-eslint/no-unused-vars': 'off',
