@@ -41,6 +41,7 @@ export default [
       'import/extensions': ['error', 'ignorePackages'],
       'import/no-duplicates': ['error', { 'prefer-inline': true }],
       'import/no-cycle': ['error', { ignoreExternal: true }],
+      'import/no-self-import': 'error',
       'unused-imports/no-unused-imports': 'error',
       'unused-imports/no-unused-vars': [
         'error',

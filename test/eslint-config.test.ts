@@ -47,4 +47,14 @@ test('the exported ESLint config detects TypeScript ESM cycles', async (t) => {
 
   await writeFile(join(cwd, dependency), 'export const value: number = 42\n')
   t.deepEqual(await lint(), { [entry]: [], [dependency]: [] })
+
+  await writeFile(join(cwd, entry), "export { value } from './entry.js'\n")
+  await writeFile(
+    join(cwd, dependency),
+    "import { value } from '../nested/dependency.js'\n\nexport const doubled = value * 2\n",
+  )
+  t.deepEqual(await lint(), {
+    [entry]: ['import/no-self-import'],
+    [dependency]: ['import/no-self-import'],
+  })
 })
