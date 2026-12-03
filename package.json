@@ -97,6 +97,7 @@
   "dependencies": {
     "@types/node": "^26.6.6",
     "change-case": "^5.4.4",
+    "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-import-x": "^4.17.1",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "eslint-plugin-unused-imports": "^4.1.4",
@@ -112,7 +113,6 @@
     "del": "^9.0.1",
     "del-cli": "^8.0.1",
     "eslint": "^10.14.0",
-    "eslint-import-resolver-typescript": "^4.4.5",
     "jiti": "^2.4.2",
     "jstransformer-handlebars": "^1.2.0",
     "landlubber": "^2.0.0",
