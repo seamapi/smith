@@ -19,6 +19,19 @@ $ npm install @seamapi/smith
 
 [npm]: https://www.npmjs.com/
 
+### Shared ESLint config
+
+To use Smith's defaults, re-export the shared config from `eslint.config.mjs`:
+
+```js
+export { default } from '@seamapi/smith/eslint-config'
+```
+
+See `peerDependencies.eslint` in [`package.json`](package.json) for the ESLint version range.
+For TypeScript ESM, the config resolves `.js` specifiers to `.ts` and `.tsx` sources
+and flags import cycles without following external dependencies.
+Relative parent imports are allowed as long as they don't create a cycle.
+
 ## Development and Testing
 
 ### Quickstart
@@ -31,6 +44,8 @@ $ cd smith
 $ npm install
 $ npm run test:watch
 ```
+
+The test scripts build Smith before starting AVA.
 
 Primary development tasks are defined under `scripts` in `package.json`
 and available via `npm run`.
